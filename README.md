@@ -1,110 +1,86 @@
-# 个人博客系统 (Personal Blog on Cloudflare Pages)
+# 52xry 个人生活随笔博客 (52xry.com)
 
-基于 **Astro 5 + Tailwind CSS v4** 构建的现代化、极速、极简美学个人博客。默认零 JavaScript 运行时，完美契合 Cloudflare 全球边缘网络，支持暗黑模式、全局实时搜索、文章目录导航、RSS 订阅与自动 Sitemap。
-
----
-
-## 🌟 核心板块与特性
-
-- **首页 (Home)**：个人形象展示、Slogan、精选博文、最新发布、开源项目卡片与关注领域标签。
-- **文章板块 (Blog)**：
-  - 文章列表页：按分类与标签筛选，支持阅读时间预估。
-  - 文章详情页：优雅的排版、右侧文章目录（TOC）、代码块语法高亮、顶部阅读进度条、上一篇/下一篇跳转、读者交流区。
-- **开源项目 (Projects)**：分门别类展示个人作品、技术栈标签、GitHub 与在线演示链接。
-- **关于我 (About)**：个人简介、成长与职业轨迹时间轴（Career Timeline）、技能树矩阵、我的日常生产力软硬件装备（Uses & Setup）。
-- **标签索引 (Tags)**：全站标签聚合云与统计。
-- **全局功能**：
-  - 🌓 **暗黑/明亮双主题**：首屏防闪烁，支持持久化记忆与系统偏好自动响应。
-  - 🔍 **全局快捷搜索**：支持快捷键 `Cmd+K` / `Ctrl+K`，毫秒级实时筛选匹配文章。
-  - 📡 **RSS 订阅与 SEO Sitemap**：自动生成 `/rss.xml` 与 `/sitemap-index.xml`。
+基于 **Astro 5 + Tailwind CSS v4** 构建的极简典雅个人生活记录博客。深度对标经典独立博客（如 *sinyalee.com/blog*）的报刊式单列排版，专注于日常琐细、随笔感悟、光影瞬间与思考记录，原生支持图片插入与全屏高清灯箱放大。
 
 ---
 
-## 🚀 本地开发与管理
+## 🌟 核心特色与板块
+
+- 📰 **居中报刊式版式**：居中品牌展示与典雅横向导航栏，舒适的文字行距与衬线标题排版。
+- 📝 **日常随笔单列流**：分类徽章、记录日期、精选封面图与摘要导读，还原最纯粹的独立博文阅读体验。
+- 📸 **深度图片支持与生活相册**：
+  - 支持给文章设置专属封面（`heroImage`）。
+  - 支持正文通过标准 Markdown 插入日常照片。
+  - **全屏图片灯箱 (Lightbox)**：点击文章或相册中的任意图片即可全屏放大预览。
+  - **生活相册专属页 (`/gallery`)**：记录生活微小切片与拍摄地点。
+- 🌓 **暗黑/明亮双主题**：首屏防闪烁（Zero-flash），支持本地存储持久化与系统偏好响应。
+- 🔍 **全局实时搜索**：快捷键 `Cmd+K` / `Ctrl+K`，毫秒级实时筛选文章。
+- 📡 **RSS 订阅与自动 Sitemap**：标准 RSS 2.0 输出在 `/rss.xml`，搜索引擎站点地图在 `/sitemap-index.xml`。
+
+---
+
+## 📸 如何在日常记录中添加图片？
+
+1. **放置图片**：将您的生活抓拍、手机随手拍照片放入项目中的：
+   ```text
+   public/images/posts/
+   ```
+2. **正文中插入图片**：在任意 Markdown 文章中书写：
+   ```markdown
+   ![照片描述，如：清晨的窗台](/images/posts/morning.jpg)
+   ```
+3. **设置文章封面（可选）**：在文章开头的头部元数据（Frontmatter）中加入：
+   ```yaml
+   ---
+   title: "今天的日记"
+   pubDate: 2026-09-10
+   heroImage: "/images/posts/morning.jpg"
+   ---
+   ```
+
+---
+
+## 🚀 本地开发与管理命令
 
 ```bash
-# 启动本地开发服务 (支持热重载)
+# 启动本地开发热重载服务
 npm run dev
 
-# 编译打包静态产物
+# 编译打包纯静态产物
 npm run build
 
-# 本地完整性验证
+# 运行自动化完整性测试
 node scripts/verify.js
 
-# 启动本地生产预览
-npm run preview
-# 或运行我们准备的高性能静态服务
+# 本地模拟生产环境预览
 node scripts/serve.js
 ```
 
-### 如何修改站点信息与博主昵称？
-编辑 [`src/config.ts`](src/config.ts)，修改 `title`, `author`, `bio`, `siteUrl`, `socials` 等字段即可，全站自动同步。
-
-### 如何发布一篇新文章？
-在 [`src/content/posts/`](src/content/posts/) 目录下创建一个新的 `.md` 文件，例如 `my-new-post.md`：
-
-```markdown
----
-title: "我的新文章标题"
-description: "文章的简短摘要或前导语"
-pubDate: 2026-09-10
-category: "技术"
-tags: ["Web开发", "思考"]
-featured: true
-draft: false
 ---
 
-正文内容...
-```
+## ☁️ GitHub 提交与 Cloudflare Pages 自动部署
 
----
+本项目已为您完成 Git 初始化并提交到了 `main` 分支。
 
-## ☁️ Cloudflare Pages 部署与设置指南
+### 1. 推送到您的 GitHub
 
-### 方式一：连接 GitHub 仓库自动部署（强烈推荐，全自动 CI/CD）
-
-1. 将当前项目推送到您的 GitHub 个人私有或公开仓库。
-2. 登录 [Cloudflare 控制台](https://dash.cloudflare.com/)，在左侧菜单点击 **Workers 和 Pages (Workers & Pages)**。
-3. 点击 **创建 (Create application)** -> 选择 **Pages** -> 点击 **连接到 Git (Connect to Git)**。
-4. 授权并选中您的博客仓库，配置构建设置：
-   - **框架预设 (Framework preset)**：选择 `Astro`
-   - **构建命令 (Build command)**：`npm run build`
-   - **构建输出目录 (Build output directory)**：`dist`
-   - **Node.js 版本 (环境变量)**：在“环境变量 (Environment variables)”中添加 `NODE_VERSION = 22`
-5. 点击 **保存并部署 (Save and Deploy)**。此后只要在本地通过 Git 提交新文章，Cloudflare 会在全球边缘自动构建并更新发布！
-
-### 方式二：使用 Cloudflare Wrangler 命令行直接发布
-
-在本地终端运行：
 ```bash
-# 首次使用需登录 Cloudflare 账号
-npx wrangler login
-
-# 部署构建产物
-npx wrangler pages deploy dist --project-name=personal-blog
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/personal-blog.git
+git push -u origin main
 ```
 
----
+### 2. 在 Cloudflare Pages 中连接仓库
 
-## 🛡️ Cloudflare 后台关键优化与安全选项建议
+1. 登录 [Cloudflare 控制台](https://dash.cloudflare.com/) ➔ 点击 **Workers 和 Pages (Workers & Pages)**。
+2. 点击 **创建 (Create application)** ➔ **Pages** ➔ **连接到 Git (Connect to Git)**。
+3. 选择您刚才推送的 GitHub 仓库，填写参数：
+   - **框架预设**：选择 `Astro`
+   - **构建命令**：`npm run build`
+   - **构建输出目录**：`dist`
+   - **环境变量**：添加 `NODE_VERSION = 22`
+4. 点击 **保存并部署 (Save and Deploy)**。
 
-在 Cloudflare 绑定自定义域名后，建议进入域名的控制面板完成以下关键设置：
+### 3. 绑定域名 `52xry.com`
 
-1. **自定义域名绑定 (Custom Domains)**：
-   - 在 Pages 项目详情中，点击 **Custom domains (自定义域)** -> **Set up a custom domain**。
-   - 输入您在 Cloudflare 托管的域名（如 `blog.yourdomain.com` 或 `yourdomain.com`）。
-   - Cloudflare 会自动添加 CNAME 记录并秒级下发全球专用 SSL/TLS 证书。
-2. **SSL/TLS 加密模式**：
-   - 路径：`SSL/TLS` -> `Overview (概述)`。
-   - 建议选择：**Full (Strict) 完全(严格)**。
-3. **强制启用 HTTPS (Always Use HTTPS)**：
-   - 路径：`SSL/TLS` -> `Edge Certificates (边缘证书)`。
-   - 开启：**Always Use HTTPS** 与 **Automatic HTTPS Rewrites**。
-4. **性能与速度优化 (Speed & Optimization)**：
-   - 路径：`Speed` -> `Optimization`。
-   - 建议开启：**Auto Minify**（勾选 HTML, CSS, JS）和 **Brotli 压缩**。
-   - 开启：**Early Hints**（提前向浏览器推送关键 CSS/字体资源）。
-5. **安全性 (Security)**：
-   - 路径：`Security` -> `WAF` -> `Bot Fight Mode`。
-   - 开启 **Bot Fight Mode**，有效阻挡恶意爬虫扫描与垃圾探测。
+- 在 Pages 项目页面点击 **Custom domains (自定义域)** ➔ **Set up a custom domain**。
+- 输入 `52xry.com`（以及 `www.52xry.com`），Cloudflare 将自动配置 DNS 解析并签发免费 SSL 证书。
