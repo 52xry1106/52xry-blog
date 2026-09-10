@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const photos = [
+  {
+    title: "晨曦微光与手冲咖啡",
+    date: "2026-09-08",
+    location: "家中书房",
+    image: "/images/posts/coffee-morning.svg",
+    desc: "清晨第一缕阳光照在桌面上，磨豆、注水，在淡淡的咖啡香气中开启新的一天。",
+  },
+  {
+    title: "城市天际线的落日晚霞",
+    date: "2026-09-05",
+    location: "江滨步道",
+    image: "/images/posts/city-sunset.svg",
+    desc: "黄昏时分的晚霞将整个江面染成金橙色，晚风吹散了白日所有的浮躁与疲惫。",
+  },
+  {
+    title: "山野初霁的周末漫步",
+    date: "2026-08-28",
+    location: "郊外林道",
+    image: "/images/posts/mountain-travel.svg",
+    desc: "短暂抽离城市的混凝土森林，在群峰与松林之间深呼吸，感受山野的辽阔与静谧。",
+  },
+  {
+    title: "窗外细雨与翻动书页",
+    date: "2026-08-20",
+    location: "阳台茶席",
+    image: "/images/posts/books-and-tea.svg",
+    desc: "难得的雨天下午，泡一壶清润的白茶，静静读完一本搁置已久的闲书。",
+  },
+];
+---
+
+<BaseLayout title="生活相册" description="记录光影瞬间、日常角落与行走足迹">
+  <!-- Header -->
+  <div class="mb-10 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <h1 class="text-3xl sm:text-4xl font-extrabold font-serif tracking-tight text-zinc-900 dark:text-zinc-100 mb-3">
+      生活相册 (Gallery)
+    </h1>
+    <p class="text-zinc-600 dark:text-zinc-400 text-base">
+      捕捉生活中的微小切片与光影记录。点击任意图片可放大预览。
+    </p>
+  </div>
+
+  <!-- Photo Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {photos.map((item) => (
+      <div class="group rounded-2xl overflow-hidden border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-lg transition-all duration-300">
+        <!-- Photo Container -->
+        <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 aspect-[16/10]">
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-zoom-in gallery-photo"
+          />
+        </div>
+
+        <!-- Meta Content -->
+        <div class="p-5">
+          <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+            <span>{item.date}</span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              {item.location}
+            </span>
+          </div>
+
+          <h3 class="text-lg font-bold font-serif text-zinc-900 dark:text-zinc-100 mb-2 group-hover:text-blue-600 transition-colors">
+            {item.title}
+          </h3>
+
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            {item.desc}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="gallery-lightbox"
+    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out"
+  >
+    <img id="gallery-lightbox-img" src="" alt="放大照片" class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl transition-transform duration-300 scale-95" />
+  </div>
+</BaseLayout>
+
+<script>
+  function setupGalleryLightbox() {
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('gallery-lightbox-img') as HTMLImageElement;
+    if (!lightbox || !lightboxImg) return;
+
+    document.querySelectorAll('.gallery-photo').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = (img as HTMLImageElement).src;
+        lightbox.classList.remove('hidden');
+        setTimeout(() => lightboxImg.classList.remove('scale-95'), 10);
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightboxImg.classList.add('scale-95');
+      setTimeout(() => lightbox.classList.add('hidden'), 200);
+    });
+  }
+
+  setupGalleryLightbox();
+  document.addEventListener('astro:after-swap', setupGalleryLightbox);
+</script>

@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const searchItems = posts.map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  slug: post.id,
+  tags: post.data.tags || [],
+  category: post.data.category || '技术',
+}));
+---
+
+<div
+  id="search-modal"
+  class="fixed inset-0 z-50 hidden bg-zinc-900/60 backdrop-blur-sm p-4 sm:p-6 md:p-20 overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+>
+  <div class="relative max-w-xl mx-auto bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden transform transition-all">
+    <!-- Search Input Area -->
+    <div class="relative flex items-center border-b border-zinc-200 dark:border-zinc-800 px-4">
+      <svg class="w-5 h-5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="搜索文章标题、内容或标签..."
+        class="w-full h-14 bg-transparent px-3 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none text-base"
+      />
+      <kbd class="hidden sm:inline-block px-2 py-0.5 text-xs text-zinc-400 dark:text-zinc-500 bg-zinc-100 dark:bg-zinc-800 rounded border border-zinc-200 dark:border-zinc-700">ESC</kbd>
+    </div>
+
+    <!-- Search Results List -->
+    <div id="search-results" class="max-h-96 overflow-y-auto p-3 space-y-1">
+      <p id="search-placeholder" class="text-center py-8 text-sm text-zinc-400">
+        输入关键词搜索，或按 ESC 关闭
+      </p>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ searchItems }}>
+  function setupSearch() {
+    const modal = document.getElementById('search-modal');
+    const trigger = document.getElementById('search-trigger');
+    const input = document.getElementById('search-input');
+    const resultsContainer = document.getElementById('search-results');
+
+    if (!modal || !trigger || !input || !resultsContainer) return;
+
+    function openSearch() {
+      modal.classList.remove('hidden');
+      input.value = '';
+      renderResults(searchItems);
+      setTimeout(() => input.focus(), 50);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSearch() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', openSearch);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSearch();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        modal.classList.contains('hidden') ? openSearch() : closeSearch();
+      }
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeSearch();
+      }
+    });
+
+    input.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        renderResults(searchItems);
+        return;
+      }
+      const filtered = searchItems.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q))
+      );
+      renderResults(filtered, q);
+    });
+
+    function renderResults(items, query = '') {
+      if (items.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="text-center py-10 text-zinc-400">
+            <p>未找到匹配 "${query}" 的文章</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = items
+        .map(
+          (item) => `
+          <a
+            href="/posts/${item.slug}"
+            class="block p-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors group"
+          >
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 font-medium">
+                ${item.category}
+              </span>
+              <h4 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                ${item.title}
+              </h4>
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1">
+              ${item.description}
+            </p>
+          </a>
+        `
+        )
+        .join('');
+    }
+  }
+
+  setupSearch();
+  document.addEventListener('astro:after-swap', setupSearch);
+</script>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config';
+
+const lifeAspects = [
+  {
+    title: "关于本站 (52xry.com)",
+    desc: "搭建这个独立博客，是为了在喧嚣繁杂的互联网中为自己保留一块纯净的自留地。不追赶热点，不迎合算法，仅用于记录日常琐细、读书杂感、光影瞬间与自我省思。",
+  },
+  {
+    title: "日常生活与兴趣",
+    desc: "喜爱清晨的手冲咖啡、傍晚的江滨漫步、初秋的山野徒步，以及下雨天翻动纸质书页的沙沙声。相信平淡生活中的细微切片，蕴含着最深厚的生命力量。",
+  },
+  {
+    title: "关于摄影与配图",
+    desc: "崇尚自然抓拍，用镜头记录真实的色彩与光影。本站每一篇文章的配图与相册，均来自生活里的随手抓拍与视线所及。",
+  },
+];
+
+const contactInfo = [
+  { label: "博客域名", value: "52xry.com", link: "https://52xry.com" },
+  { label: "电子邮箱", value: "contact@52xry.com", link: "mailto:contact@52xry.com" },
+  { label: "RSS 订阅", value: "/rss.xml", link: "/rss.xml" },
+];
+---
+
+<BaseLayout title="关于我与本站" description={`关于 52xry 博客与日常记录自留地`}>
+  <div class="max-w-3xl mx-auto">
+    <!-- Top Intro Section -->
+    <div class="mb-10 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80 text-center sm:text-left flex flex-col sm:flex-row items-center gap-6">
+      <img
+        src={SITE_CONFIG.avatar}
+        alt={SITE_CONFIG.author}
+        class="w-24 h-24 rounded-3xl shadow-md border border-zinc-200 dark:border-zinc-800 shrink-0"
+      />
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold font-serif tracking-tight text-zinc-900 dark:text-zinc-100 mb-2">
+          {SITE_CONFIG.author}
+        </h1>
+        <p class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed font-serif italic">
+          “记录柴米油盐与天地山川。保持真诚，记录生活，热爱漫漫旅程。”
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Content Cards -->
+    <div class="space-y-8 mb-12">
+      {lifeAspects.map((item) => (
+        <section class="p-6 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/60">
+          <h2 class="text-xl font-bold font-serif text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            {item.title}
+          </h2>
+          <p class="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            {item.desc}
+          </p>
+        </section>
+      ))}
+    </div>
+
+    <!-- Contact & Connect -->
+    <section class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+      <h2 class="text-xl font-bold font-serif text-zinc-900 dark:text-zinc-100 mb-4">
+        联系与交流
+      </h2>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+        如果您也喜欢记录日常、或是对我写的内容有任何想法与建议，欢迎随时与我取得联系：
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {contactInfo.map((info) => (
+          <a
+            href={info.link}
+            class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60 hover:border-blue-500 transition-colors group block"
+          >
+            <div class="text-xs text-zinc-400 mb-1">{info.label}</div>
+            <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 transition-colors truncate">
+              {info.value}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

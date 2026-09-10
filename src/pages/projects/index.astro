@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = [
+  {
+    category: "边缘与云原生 (Edge & Cloud Native)",
+    items: [
+      {
+        title: "EdgePulse",
+        description: "轻量级云原生边缘网络状态监控套件，利用 Cloudflare Workers 实现全球多节点延迟检测与可视化地理链路追踪。",
+        tags: ["TypeScript", "Cloudflare Workers", "Tailwind CSS"],
+        github: "https://github.com",
+        link: "https://example.com",
+        stars: 320,
+      },
+      {
+        title: "KV-Cache-Proxy",
+        description: "基于边缘 KV 存储构建的高性能 HTTP 缓存代理，支持自定义失效策略与标签批量清除。",
+        tags: ["Rust", "Wasm", "Cloudflare KV"],
+        github: "https://github.com",
+        stars: 142,
+      },
+    ],
+  },
+  {
+    category: "开发者工具与效能 (Developer Productivity)",
+    items: [
+      {
+        title: "ZenMarkdown",
+        description: "本地优先的极简 Markdown 写作与知识沉淀桌面客户端，支持实时无干扰全屏沉浸式码字体验。",
+        tags: ["Rust", "Tauri", "Svelte", "Markdown"],
+        github: "https://github.com",
+        stars: 185,
+      },
+      {
+        title: "GitFlow CLI Helper",
+        description: "专为高效工程团队打造的命令行交互式 Git 分支管理与语义化 Commit 检查器。",
+        tags: ["Go", "Cobra", "Git"],
+        github: "https://github.com",
+        stars: 88,
+      },
+    ],
+  },
+  {
+    category: "开源组件与设计系统 (UI & Frontend)",
+    items: [
+      {
+        title: "Aura-UI",
+        description: "基于 Tailwind CSS 打造的高美感无障碍组件库，包含 40+ 开箱即用的响应式卡片、菜单与动效模版。",
+        tags: ["React", "Tailwind CSS", "Radix UI"],
+        github: "https://github.com",
+        link: "https://example.com",
+        stars: 520,
+      },
+      {
+        title: "Astro Modern Starter",
+        description: "本博客所采用的 Astro 极简模板骨架，支持全局搜索、暗黑模式切换与 Cloudflare 零配置部署。",
+        tags: ["Astro", "Tailwind CSS", "TypeScript"],
+        github: "https://github.com",
+        stars: 410,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title="项目作品" description="个人开源项目、独立产品与业余实验">
+  <div class="mb-10 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 mb-3">
+      项目与作品
+    </h1>
+    <p class="text-zinc-600 dark:text-zinc-400 text-base max-w-2xl">
+      这里陈列了我在工作之余构建的开源类库、桌面应用与边缘计算探索。信奉“Talk is cheap, show me the code”。
+    </p>
+  </div>
+
+  <div class="space-y-12">
+    {projects.map((group) => (
+      <section>
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          {group.category}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {group.items.map((item) => (
+            <ProjectCard {...item} />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

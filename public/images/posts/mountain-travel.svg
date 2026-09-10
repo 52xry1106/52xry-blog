@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="mistSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="60%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#mistSky)" />
+  <!-- Distant Layer -->
+  <path d="M0 240 Q 220 120 440 220 T 800 180 L 800 450 L 0 450 Z" fill="#93c5fd" opacity="0.4" />
+  <!-- Mid Layer -->
+  <path d="M0 280 Q 280 180 520 280 T 800 240 L 800 450 L 0 450 Z" fill="#60a5fa" opacity="0.6" />
+  <!-- Foreground Mountains -->
+  <path d="M-50 340 Q 180 240 420 330 T 850 290 L 850 450 L -50 450 Z" fill="#2563eb" opacity="0.75" />
+  <!-- Pine trees silhouette -->
+  <g fill="#1e3a8a" opacity="0.9">
+    <polygon points="120,400 110,430 130,430" />
+    <polygon points="120,380 112,410 128,410" />
+    <polygon points="160,390 152,430 168,430" />
+    <polygon points="650,380 642,420 658,420" />
+    <polygon points="690,395 682,435 698,435" />
+  </g>
+  <text x="40" y="420" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#1e3a8a" opacity="0.7">山野初霁 · 行走在群峰之间的周末</text>
+</svg>

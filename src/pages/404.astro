@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面未找到 (404)">
+  <div class="py-20 text-center flex flex-col items-center justify-center">
+    <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/60 text-blue-600 dark:text-blue-400 font-extrabold text-3xl mb-6 shadow-sm">
+      404
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight mb-3">
+      迷失在数字空间了
+    </h1>
+    <p class="text-zinc-600 dark:text-zinc-400 max-w-md mx-auto mb-8 text-base">
+      您访问的页面不存在或已被移除。您可以返回首页或通过全局搜索查找感兴趣的内容。
+    </p>
+    <div class="flex items-center gap-3">
+      <a
+        href="/"
+        class="px-5 py-2.5 rounded-xl font-medium text-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm"
+      >
+        返回首页
+      </a>
+      <a
+        href="/posts"
+        class="px-5 py-2.5 rounded-xl font-medium text-sm text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
+      >
+        浏览全部文章
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="warmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="50%" stop-color="#fed7aa" />
+      <stop offset="100%" stop-color="#fbcfe8" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#warmBg)" />
+  <circle cx="620" cy="140" r="70" fill="url(#sun)" opacity="0.85" />
+  <!-- Window Shadow -->
+  <path d="M0 0 L320 0 L420 450 L0 450 Z" fill="#78350f" opacity="0.08" />
+  <!-- Table surface -->
+  <rect y="320" width="800" height="130" fill="#d97706" opacity="0.15" />
+  <line x1="0" y1="320" x2="800" y2="320" stroke="#b45309" stroke-width="2" opacity="0.3" />
+  <!-- Coffee Cup -->
+  <g transform="translate(360, 260)">
+    <ellipse cx="40" cy="55" rx="42" ry="8" fill="#000000" opacity="0.1" />
+    <path d="M10 10 L20 52 C20 56 60 56 60 52 L70 10 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+    <ellipse cx="40" cy="10" rx="30" ry="10" fill="#78350f" />
+    <ellipse cx="40" cy="10" rx="26" ry="8" fill="#92400e" />
+    <path d="M70 20 C85 20 85 42 66 45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+    <!-- Steam -->
+    <path d="M32 -5 C30 -20 40 -30 35 -45" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round" />
+    <path d="M48 -8 C46 -22 56 -32 50 -48" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round" />
+  </g>
+  <text x="40" y="410" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#78350f" opacity="0.6">晨光初现 · 一杯热咖啡与今日备忘</text>
+</svg>
