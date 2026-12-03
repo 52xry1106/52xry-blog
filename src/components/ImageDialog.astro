@@ -1,0 +1,32 @@
+<dialog id="image-dialog" class="site-dialog image-dialog" aria-labelledby="image-dialog-title">
+  <form method="dialog" class="dialog-heading">
+    <h2 id="image-dialog-title">图片预览</h2>
+    <button class="icon-button" type="submit" aria-label="关闭图片预览">×</button>
+  </form>
+  <img alt="" />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#image-dialog');
+  const preview = dialog?.querySelector('img');
+  if (dialog && preview) {
+    for (const image of document.querySelectorAll<HTMLImageElement>('[data-image-scope] img')) {
+      const wrapper = image.closest('picture') ?? image;
+      if (wrapper.closest('a, button')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'image-open';
+      button.setAttribute('aria-label', image.alt ? `放大图片：${image.alt}` : '放大图片');
+      wrapper.before(button);
+      button.append(wrapper);
+      button.addEventListener('click', () => {
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

@@ -65,24 +65,14 @@ const projects = [
 ];
 ---
 
-<BaseLayout title="项目作品" description="个人开源项目、独立产品与业余实验">
-  <div class="mb-10 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 mb-3">
-      项目与作品
-    </h1>
-    <p class="text-zinc-600 dark:text-zinc-400 text-base max-w-2xl">
-      这里陈列了我在工作之余构建的开源类库、桌面应用与边缘计算探索。信奉“Talk is cheap, show me the code”。
-    </p>
-  </div>
+<BaseLayout title="项目与作品">
+  <div class="page-heading"><h1>项目与作品</h1><p>旧站的示例项目。</p></div>
 
   <div class="space-y-12">
     {projects.map((group) => (
       <section>
-        <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-          {group.category}
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="section-line"><h2>{group.category}</h2></div>
+        <div class="recent-grid">
           {group.items.map((item) => (
             <ProjectCard {...item} />
           ))}

@@ -3,40 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
-
-const tagCounts: Record<string, number> = {};
-posts.forEach((post) => {
-  post.data.tags?.forEach((tag) => {
-    tagCounts[tag] = (tagCounts[tag] || 0) + 1;
-  });
-});
-
-const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+const counts = new Map<string, number>();
+for (const { data } of posts) {
+  for (const tag of new Set([data.category, ...data.tags].filter(Boolean))) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, 'zh-CN'));
 ---
 
-<BaseLayout title="标签索引" description="所有文章标签索引与分类归档">
-  <div class="mb-10 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 mb-3">
-      标签索引
-    </h1>
-    <p class="text-zinc-600 dark:text-zinc-400 text-base">
-      共计 <span class="font-semibold text-blue-600 dark:text-blue-400">{sortedTags.length}</span> 个知识标签，点击可查看该标签下的全部博文。
-    </p>
-  </div>
-
-  <div class="flex flex-wrap gap-3">
-    {sortedTags.map(([tag, count]) => (
-      <a
-        href={`/tags/${encodeURIComponent(tag)}`}
-        class="group p-3 rounded-xl bg-white dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-blue-500/40 dark:hover:border-blue-500/40 hover:shadow-md transition-all flex items-center gap-2"
-      >
-        <span class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-          #{tag}
-        </span>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 font-medium">
-          {count} 篇
-        </span>
-      </a>
-    ))}
-  </div>
+<BaseLayout title="标签">
+  <div class="page-heading"><h1>标签</h1><p>按主题翻阅文章。</p></div>
+  <div class="section-line"><a class="text-link" href="/posts/">← 文章列表</a></div>
+  <ul class="inline-links plain-list">
+    {tags.map(([tag, count]) => <li><a href={`/tags/${encodeURIComponent(tag)}/`}>{tag} <span>({count})</span></a></li>)}
+  </ul>
 </BaseLayout>

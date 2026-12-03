@@ -51,7 +51,7 @@ const checks = [
   { name: '站点标题 52xry', pass: indexHtml.includes('52xry') },
   { name: '相册导航与链接', pass: indexHtml.includes('/gallery') },
   { name: '文章详情链接', pass: indexHtml.includes('/posts/autumn-morning-coffee') },
-  { name: '文章配图展示', pass: indexHtml.includes('/images/posts/coffee-morning.svg') },
+  { name: '首页最近文章', pass: indexHtml.includes('id="recent-posts"') },
   { name: '全局搜索快捷键与弹窗', pass: indexHtml.includes('search-modal') },
 ];
 
@@ -69,7 +69,7 @@ for (const c of checks) {
 const galleryHtml = fs.readFileSync(path.join(distDir, 'gallery/index.html'), 'utf8');
 const galleryChecks = [
   { name: '生活相册页面展示', pass: galleryHtml.includes('生活相册') },
-  { name: '相册图片灯箱弹窗', pass: galleryHtml.includes('gallery-lightbox') },
+  { name: '相册图片预览', pass: galleryHtml.includes('id="image-dialog"') },
   { name: '相册照片加载', pass: galleryHtml.includes('/images/posts/city-sunset.svg') },
 ];
 
@@ -87,8 +87,9 @@ for (const c of galleryChecks) {
 const postHtml = fs.readFileSync(path.join(distDir, 'posts/rainy-day-reading/index.html'), 'utf8');
 const postChecks = [
   { name: '配图说明与指南', pass: postHtml.includes('配图') },
-  { name: '文章图片灯箱 Lightbox', pass: postHtml.includes('image-lightbox') },
-  { name: '阅读进度条', pass: postHtml.includes('reading-progress') },
+  { name: '文章图片预览', pass: postHtml.includes('id="image-dialog"') },
+  { name: '文章内目录', pass: postHtml.includes('class="article-contents"') },
+  { name: '阅读进度条', pass: postHtml.includes('class="reading-progress"') },
 ];
 
 console.log('\n--- 文章阅读页与配图体验检查 ---');
