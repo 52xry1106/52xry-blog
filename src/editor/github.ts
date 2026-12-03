@@ -9,6 +9,7 @@ export interface TreeEntry { path: string; type: string; sha: string }
 interface Tree { sha: string; tree: TreeEntry[]; truncated: boolean }
 interface Ref { object: { sha: string } }
 interface Commit { sha: string; tree: { sha: string } }
+interface TreeChange { path: string; mode: '100644'; type: 'blob'; sha: string | null }
 
 export function github(token: string) {
   async function request<T>(path: string, method = 'GET', body?: unknown, conflict = false): Promise<T> {
@@ -26,7 +27,7 @@ export function github(token: string) {
     });
     if (response.ok) return response.json();
     if (conflict && [409, 422].includes(response.status)) {
-      throw new EditorError(409, '刚刚有其他更新。请再点一次发布，或从文章列表重新打开文章。');
+      throw new EditorError(409, '刚刚有其他更新。请从文章列表重新打开文章后再试。');
     }
     if ([401, 403, 404].includes(response.status)) {
       throw new EditorError(503, '无法访问文章仓库，请检查编辑器的 GitHub 授权。');
@@ -48,25 +49,34 @@ export function github(token: string) {
     return new TextDecoder().decode(bytes);
   }
 
-  async function publish(parent: Commit, file: { path: string; content: string }, images: Array<{ path: string; data: string }>) {
-    const imageEntries = [];
-    for (const image of images) {
-      const { sha } = await request<{ sha: string }>('/git/blobs', 'POST', { content: image.data, encoding: 'base64' });
-      imageEntries.push({ path: image.path, mode: '100644', type: 'blob', sha });
-    }
-    const { sha } = await request<{ sha: string }>('/git/blobs', 'POST', { content: file.content, encoding: 'utf-8' });
+  async function commitChanges(parent: Commit, changes: TreeChange[], message: string) {
     const tree = await request<Tree>('/git/trees', 'POST', {
       base_tree: parent.tree.sha,
-      tree: [...imageEntries, { path: file.path, sha, mode: '100644', type: 'blob' }],
+      tree: changes,
     });
     const commit = await request<Commit>('/git/commits', 'POST', {
-      message: `更新博客文章 ${file.path.split('/').pop()}`,
+      message,
       tree: tree.sha,
       parents: [parent.sha],
     });
     await request(`/git/refs/heads/${branch}`, 'PATCH', { sha: commit.sha, force: false }, true);
+  }
+
+  async function publish(parent: Commit, file: { path: string; content: string }, images: Array<{ path: string; data: string }>) {
+    const changes: TreeChange[] = [];
+    for (const image of images) {
+      const { sha } = await request<{ sha: string }>('/git/blobs', 'POST', { content: image.data, encoding: 'base64' });
+      changes.push({ path: image.path, mode: '100644', type: 'blob', sha });
+    }
+    const { sha } = await request<{ sha: string }>('/git/blobs', 'POST', { content: file.content, encoding: 'utf-8' });
+    changes.push({ path: file.path, mode: '100644', type: 'blob', sha });
+    await commitChanges(parent, changes, `更新博客文章 ${file.path.split('/').pop()}`);
     return sha;
   }
 
-  return { snapshot, read, publish };
+  async function remove(parent: Commit, path: string) {
+    await commitChanges(parent, [{ path, sha: null, mode: '100644', type: 'blob' }], `删除博客文章 ${path.split('/').pop()}`);
+  }
+
+  return { snapshot, read, publish, remove };
 }

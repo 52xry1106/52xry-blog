@@ -11,6 +11,7 @@ const articles = document.querySelector<HTMLSelectElement>('#editor-articles')!;
 const titles: Record<string, string> = JSON.parse(articles.dataset.titles ?? '{}');
 const newButton = document.querySelector<HTMLButtonElement>('#editor-new')!;
 const publish = document.querySelector<HTMLButtonElement>('#editor-publish')!;
+const deleteButton = document.querySelector<HTMLButtonElement>('#editor-delete')!;
 const preview = document.querySelector<HTMLButtonElement>('#editor-preview')!;
 const rendered = document.querySelector<HTMLElement>('#editor-render')!;
 const bodyLabel = document.querySelector<HTMLElement>('#editor-body-label')!;
@@ -68,6 +69,8 @@ function show(draft: Draft) {
   field('slug').value = draft.slug;
   field('slug').readOnly = Boolean(draft.path);
   articles.value = draft.path;
+  deleteButton.hidden = !draft.path;
+  deleteButton.disabled = busy || !connected || !draft.path;
   try { localStorage.setItem(selectedKey, draft.path); } catch {}
   showPreview(false);
 }
@@ -75,6 +78,7 @@ function show(draft: Draft) {
 function lock(locked: boolean) {
   busy = locked;
   publish.disabled = locked || !connected;
+  deleteButton.disabled = locked || !connected || !active.path;
   articles.disabled = locked || !connected;
   newButton.disabled = locked;
   for (const element of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, button')) {
@@ -182,6 +186,37 @@ newButton.addEventListener('click', async () => {
     finally { lock(false); }
   }
   field('title').focus();
+});
+
+deleteButton.addEventListener('click', async () => {
+  if (busy || !connected || !active.path) return;
+  const { path, sha } = active;
+  const title = titles[path] ?? (field('title').value || path);
+  if (!confirm(`删除《${title}》？\n\n网站更新后，原链接将无法打开。这篇文章在当前浏览器中的草稿也会被清除。`)) return;
+
+  lock(true);
+  tell('正在删除文章…');
+  try {
+    await saveQueue.catch(() => {});
+    await api(`?path=${encodeURIComponent(path)}`, { method: 'DELETE', headers: { 'If-Match': `"${sha}"` } });
+    Array.from(articles.options).find((option) => option.value === path)?.remove();
+    delete titles[path];
+    show(blank());
+    try {
+      const drafts = await update<Record<string, Draft>>(storage, (stored) => {
+        const remaining = { ...stored };
+        delete remaining[path];
+        return remaining;
+      }).then(() => get<Record<string, Draft>>(storage));
+      if (drafts?.['']) show(drafts['']);
+      tell('文章已删除。Cloudflare 正在更新博客。');
+    } catch { tell('文章已删除，网站正在更新。浏览器里的草稿暂时无法清除。'); }
+  } catch (error) {
+    tell(error instanceof Error ? error.message : '暂时无法删除文章，请稍后重试。');
+  } finally {
+    lock(false);
+    if (!active.path) articles.focus();
+  }
 });
 
 form.addEventListener('click', (event) => {

@@ -71,12 +71,27 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   try {
     const request = context.request as unknown as Request;
     const url = new URL(request.url);
-    if (!['GET', 'POST'].includes(request.method)) throw new EditorError(405, '不支持此操作。');
-    if (request.method === 'POST' && (request.headers.get('origin') !== url.origin ||
-      request.headers.get('content-type')?.split(';')[0] !== 'application/json')) {
+    if (!['GET', 'POST', 'DELETE'].includes(request.method)) throw new EditorError(405, '不支持此操作。');
+    if ((request.method !== 'GET' && request.headers.get('origin') !== url.origin) ||
+      (request.method === 'POST' && request.headers.get('content-type')?.split(';')[0] !== 'application/json')) {
       throw new EditorError(403, '请从编辑器页面提交。');
     }
     const api = github(await authorize(request, context.env));
+    if (request.method === 'DELETE') {
+      const path = url.searchParams.get('path');
+      const version = request.headers.get('If-Match');
+      if (!validPath(path) || !version || !/^"[a-f0-9]{40}"$/.test(version)) {
+        throw new EditorError(400, '缺少有效的文章文件名或版本。');
+      }
+      const { commit, files } = await api.snapshot();
+      const file = `${postsDirectory}${path}`;
+      const sha = files.get(file);
+      if (sha && version !== `"${sha}"`) {
+        throw new EditorError(409, '这篇文章已有新版本。请从文章列表重新打开后再删除。');
+      }
+      if (sha) await api.remove(commit, file);
+      return json({ deleted: true });
+    }
     if (request.method === 'GET') {
       const { files } = await api.snapshot();
       const path = url.searchParams.get('path');

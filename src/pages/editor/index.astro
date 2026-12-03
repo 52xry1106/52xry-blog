@@ -11,6 +11,7 @@ const titles = Object.fromEntries((await getCollection('posts', ({ data }) => !d
     <label>已存文章 <select id="editor-articles" data-titles={JSON.stringify(titles)}><option value="">选择文章</option></select></label>
     <button type="button" id="editor-new">新建文章</button>
     <button type="submit" form="editor-form" id="editor-publish" class="publish" disabled>发布到博客</button>
+    <button type="button" id="editor-delete" class="delete" hidden disabled>删除文章</button>
   </div>
   <p id="editor-status" role="status" class="editor-status">正在连接文章库…</p>
   <form id="editor-form" aria-label="编辑文章" hidden>
@@ -54,6 +55,8 @@ const titles = Object.fromEntries((await getCollection('posts', ({ data }) => !d
   button { min-height: 40px; padding: 5px 12px; border: 1px solid var(--rule); cursor: pointer; }
   button:disabled { opacity: .55; cursor: default; }
   .publish { background: var(--accent); color: var(--paper); }
+  .delete { color: var(--ink); }
+  .delete:hover:not(:disabled) { border-color: currentColor; }
   .editor-status { color: var(--accent); font-size: 14px; min-height: 24px; margin-block: 12px; }
   details { padding-block: 8px; }
   summary { color: var(--accent); cursor: pointer; margin-bottom: 8px; }
