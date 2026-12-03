@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://52xry.com',
   devToolbar: { enabled: false },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => new URL(url).pathname !== '/editor/' })],
   vite: {
     plugins: [tailwindcss()]
   }

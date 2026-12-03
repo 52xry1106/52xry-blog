@@ -1,5 +1,20 @@
 # 52xry 个人生活随笔博客 (52xry.com)
 
+## 网页编辑器
+
+本地启动项目后打开 `/editor/`，可以写作、插图和预览。草稿保存在当前浏览器。正式站的发布按钮会把文章和本次使用的图片作为同一次提交写入 GitHub，随后由 Cloudflare Pages 自动部署。
+
+正式启用时，在 Cloudflare Access 为 `52xry.com/editor`、`52xry.com/editor/*` 和 `52xry.com/api/editor` 添加同一个自托管应用，只允许博主邮箱登录。在 Cloudflare Pages 的 `52xry-blog` 生产环境配置以下值，再重新部署。
+
+| 名称 | 用途 |
+| --- | --- |
+| `EDITOR_ACCESS_ISSUER` | Access 团队地址，例如 `https://your-team.cloudflareaccess.com` |
+| `EDITOR_ACCESS_AUDIENCE` | 同一个 Access 应用的 AUD 标签 |
+| `EDITOR_EMAIL` | 唯一允许使用编辑接口的登录邮箱 |
+| `EDITOR_GITHUB_TOKEN` | 以密钥形式保存。使用只对 `52xry1106/52xry-blog` 开放、具有 Contents 读写权限的细粒度令牌 |
+
+配置完成后，用允许的邮箱打开 `https://52xry.com/editor/`。发布前先确认文章列表正常加载，再用一篇准备公开的文章验证从编辑器到正式站的流程。
+
 基于 **Astro 5 + Tailwind CSS v4** 构建的极简典雅个人生活记录博客。深度对标经典独立博客（如 *sinyalee.com/blog*）的报刊式单列排版，专注于日常琐细、随笔感悟、光影瞬间与思考记录，原生支持图片插入与全屏高清灯箱放大。
 
 ---

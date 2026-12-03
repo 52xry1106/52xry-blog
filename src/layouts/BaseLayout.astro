@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   image?: string;
   article?: boolean;
+  privatePage?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   description = SITE_CONFIG.description,
   image = '/images/avatar.svg',
   article = false,
+  privatePage = false,
 } = Astro.props;
 
 const pageTitle = title === SITE_CONFIG.title ? `${title} · ${SITE_CONFIG.subtitle}` : `${title} · ${SITE_CONFIG.title}`;
@@ -32,6 +34,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://example.
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" type="application/rss+xml" title={SITE_CONFIG.title} href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
+    {privatePage && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- SEO Meta Tags -->
     <title>{pageTitle}</title>
